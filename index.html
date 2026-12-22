@@ -538,6 +538,78 @@ var TLL=(function(){
 
 /* Dictionnaire français → anglais */
 var TLL_EN={
+"À encaisser": "To collect",
+"À encaisser, toutes périodes": "To collect, all periods",
+"En retard": "Overdue",
+"en retard": "overdue",
+"Clients": "Customers",
+"client": "customer",
+"clients": "customers",
+"Par client": "By customer",
+"Personne ne vous doit d'argent": "Nobody owes you money",
+"Quand vous enregistrez une vente « À crédit », le client apparaît ici avec le montant qu'il reste à payer.": "When you record a sale “On credit”, the customer appears here with the amount still due.",
+"Reste à payer": "Balance due",
+"Déjà versé": "Already paid",
+"Avance versée": "Deposit paid",
+"À payer avant le": "Due by",
+"Encaisser": "Collect",
+"💰 Encaisser": "💰 Collect",
+"Envoyer un rappel": "Send a reminder",
+"💬 Envoyer un rappel": "💬 Send a reminder",
+"Montant reçu": "Amount received",
+"Le montant règle d'abord les ventes les plus anciennes.": "The amount settles the oldest sales first.",
+"Enregistrer le paiement": "Record payment",
+"Client non précisé": "Unnamed customer",
+"Reçu d'acompte": "Deposit receipt",
+"Montant à payer": "Amount due",
+"Total payé": "Total paid",
+"Merci pour votre confiance": "Thank you for your business",
+"Partager l'image": "Share the image",
+"📤 Partager l'image": "📤 Share the image",
+"Message WhatsApp": "WhatsApp message",
+"💬 Message WhatsApp": "💬 WhatsApp message",
+"Annuler ce versement ?": "Cancel this payment?",
+"Annuler ce versement": "Cancel this payment",
+"Saisissez un montant": "Enter an amount",
+"Image téléchargée : envoyez-la depuis WhatsApp": "Image downloaded: send it from WhatsApp",
+"Stock à surveiller": "Stock to watch",
+"En stock (optionnel)": "In stock (optional)",
+"Alerte à partir de": "Alert at",
+"Vide = pas de suivi": "Empty = not tracked",
+"Chaque vente de cet article retire la quantité vendue. Après un réapprovisionnement, saisissez le nouveau total.": "Each sale of this item removes the quantity sold. After restocking, enter the new total.",
+"Téléphone affiché sur les reçus": "Phone shown on receipts",
+"Versement du {}": "Payment on {}",
+"· depuis le {}": "· since {}",
+"{#} vente · depuis le {}": "{#} sale · since {}",
+"{#} ventes · depuis le {}": "{#} sales · since {}",
+"{#} client": "{#} customer",
+"{#} clients": "{#} customers",
+"avant le {}": "by {}",
+"{} · versé {} sur {}": "{} · paid {} of {}",
+"{} · reste {#}": "{} · {#} left",
+"crédit · reste {}": "credit · {} due",
+"en retard · reste {}": "overdue · {} due",
+"{} en retard": "{} overdue",
+"Le carnet de crédits": "The credit book",
+"Les reçus": "Receipts",
+"Le stock": "Stock",
+"si le client paiera plus tard, choisissez « À crédit ». Vous pouvez noter une": "if the customer will pay later, choose “On credit”. You can record a",
+"avance": "deposit",
+"et une date limite de paiement.": "and a payment deadline.",
+": si le client paiera plus tard, choisissez « À crédit ». Vous pouvez noter une": ": if the customer will pay later, choose “On credit”. You can record a",
+"(facultatifs) : permettent de retrouver ce que chaque client vous doit et de lui envoyer un": "(optional): let you see what each customer owes and send them a",
+"Sur l'accueil, « À encaisser » ouvre la liste des clients qui vous doivent de l'argent, toutes périodes confondues. Les paiements en retard sont signalés.": "On the home screen, “To collect” opens the list of customers who owe you money, across all periods. Late payments are flagged.",
+"Touchez un client puis": "Tap a customer, then",
+": saisissez le montant reçu, même partiel. Il règle d'abord les ventes les plus anciennes.": ": enter the amount received, even partial. It settles the oldest sales first.",
+"prépare un message WhatsApp avec le détail de ce qui reste à payer. Rien ne part sans vous.": "prepares a WhatsApp message listing what is still due. Nothing is sent without you.",
+"Une erreur ? Ouvrez la vente et annulez le versement avec la croix.": "A mistake? Open the sale and cancel the payment with the cross.",
+"Dans le détail d'une vente,": "In a sale's details,",
+"crée une image avec le nom de votre business, un numéro, le détail et le reste à payer. Partagez-la sur WhatsApp ou téléchargez-la.": "creates an image with your business name, a number, the details and the balance due. Share it on WhatsApp or download it.",
+"Le numéro de téléphone affiché sur les reçus se règle dans ⚙️ Réglages → Profil & business.": "The phone number shown on receipts is set in ⚙️ Settings → Profile & business.",
+"Dans ⚙️ Réglages → Catalogue, indiquez la quantité": "In ⚙️ Settings → Catalogue, enter the quantity",
+"en stock": "in stock",
+"d'un article. Chaque vente choisie depuis le catalogue la diminue, et l'accueil vous alerte quand il en reste peu.": "of an item. Each sale picked from the catalogue reduces it, and the home screen alerts you when little is left.",
+"Après un réapprovisionnement, saisissez le nouveau total. Laissez vide pour les services qui n'ont pas de stock.": "After restocking, enter the new total. Leave empty for services that have no stock.",
 "⚠️ Mémoire du navigateur pleine (partagée avec les autres applis Thousand Labs) : modification non enregistrée. Exportez une sauvegarde, puis libérez de la place.": "⚠️ Browser storage is full (shared with the other Thousand Labs apps): change not saved. Export a backup, then free up some space.",
 "⚠️ Impossible d'enregistrer : stockage du navigateur bloqué (navigation privée ?)": "⚠️ Cannot save: browser storage is blocked (private browsing?)",
 "Agenda": "Calendar",
@@ -1348,7 +1420,7 @@ const LEGACY_CODES=["f9a5864ccab0dc74f2fdd59c82ae1b394a8ec23a5497d5650f62364e1c9
 async function legacyOk(id,c){try{if(!LEGACY_CODES.length)return false;const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+':'+c));const h=Array.from(new Uint8Array(d),b=>b.toString(16).padStart(2,'0')).join('');return LEGACY_CODES.includes(h)}catch(e){return false}}
 
 const CONTACT = '221711216581';            // WhatsApp du support
-const VERSION = '2.3';
+const VERSION = '2.4';
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const KEY = 'nexus_track_v1', DKEY = 'nx_device_id', AKEY = 'nx_activation_code';
 const LISTS = ['sales','expenses','fixed','services','members','events'];
@@ -1465,6 +1537,28 @@ function role(){return ROLES[db.shared.roleLabel]||ROLES.intervenant}
 const APP_URL='https://thousandlabs.github.io/Nexus-Track/';
 function isFixed(){return db.shared.splitMode==='fixed'}
 function pctSum(F){F=F||db.shared.fixedPct||{};return Math.round(sum(alive(db.members).filter(m=>m.active!==false),m=>+F[m.id]||0)*100)/100}
+/* ---------- Paiements partiels ----------
+   s.pays = [{id,date,amount,method,by}] : versements reçus sur une vente à crédit.
+   Une vente « payée » est soldée quel que soit le détail des versements (compatible avec les anciennes ventes). */
+const paysOf=s=>Array.isArray(s.pays)?s.pays:[];
+const paidOf=s=>s.status==='credit'?Math.min(+s.amount||0,sum(paysOf(s),x=>x.amount)):(+s.amount||0);
+const restOf=s=>s.status==='credit'?Math.max(0,(+s.amount||0)-paidOf(s)):0;
+const isLate=s=>restOf(s)>0&&!!s.dueDate&&s.dueDate<today();
+function addPay(s,amount,method,date){const a=Math.min(restOf(s),Math.max(0,amount));if(!a)return 0;s.pays=paysOf(s).concat({id:uid(),date:date||today(),amount:a,method:method||'cash',by:db.me.id});if(restOf(s)<=0)s.status='paid';upsert('sales',s);return a}
+/* Clients qui doivent de l'argent, toutes périodes confondues. Même nom = même client, sauf si deux numéros différents existent. */
+function debtors(){const S=alive(db.sales).filter(s=>restOf(s)>0),nm=s=>s.client?slug(s.client):'',ph=s=>waPhone(s.phone),tels={};
+  S.forEach(s=>{const n=nm(s);if(n&&ph(s))(tels[n]=tels[n]||new Set()).add(ph(s))});
+  const G=new Map();S.forEach(s=>{const n=nm(s),t=ph(s),k=n?n+(tels[n]&&tels[n].size>1?'_'+(t||'0'):''):t?'tel_'+t:'v_'+s.id;
+    if(!G.has(k))G.set(k,{key:k,name:s.client||s.phone||'Client non précisé',phone:'',sales:[],rest:0,late:0,old:s.date});
+    const g=G.get(k);if(s.phone)g.phone=s.phone;g.sales.push(s);g.rest+=restOf(s);if(isLate(s))g.late+=restOf(s);if(s.date<g.old)g.old=s.date});
+  return [...G.values()].map(g=>(g.sales.sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||0)-(b.createdAt||0)),g)).sort((a,b)=>b.late-a.late||b.rest-a.rest)}
+/* ---------- Stock ----------
+   Le stock compté à un moment donné, moins les ventes saisies depuis : reste juste même avec plusieurs téléphones synchronisés. */
+const hasStock=v=>!!v&&v.stock!==''&&v.stock!=null&&!isNaN(+v.stock);
+const stockOf=v=>hasStock(v)?(+v.stock)-sum(alive(db.sales).filter(s=>s.serviceId===v.id&&(s.createdAt||0)>(+v.stockAt||0)),s=>s.qty):null;
+/* Le stock n'est recompté que si le chiffre affiché a été changé */
+function stockFields(old,v){v=String(v??'').trim();if(v==='')return {stock:'',stockAt:0};const n=Math.round(+v)||0;return hasStock(old)&&stockOf(old)===n?{}:{stock:n,stockAt:Date.now()}}
+const stockLow=v=>hasStock(v)&&v.active!==false&&stockOf(v)<=(v.low===''||v.low==null?3:+v.low);
 function pctFor(s){const v=db.services.find(x=>x.id===s.serviceId);if(v&&v.pct!==''&&v.pct!=null&&!isNaN(+v.pct))return +v.pct;return +db.shared.pctIntervenant}
 function ensureMembers(){const ids=new Set(db.members.map(m=>m.id));[...alive(db.sales),...alive(db.expenses)].forEach(r=>{if(r.memberId&&!ids.has(r.memberId)){db.members.push({id:r.memberId,name:r.memberName||'Membre',weight:1,active:true,updatedAt:0,by:null});ids.add(r.memberId)}})}
 function pendingCount(){if(!db.me)return 0;if(CLOUD.on())return CLOUD.count();let n=0;LISTS.forEach(k=>{n+=db[k].filter(r=>r.by===db.me.id&&r.updatedAt>db.lastSentAt).length});if(db.shared.by===db.me.id&&db.shared.updatedAt>db.lastSentAt)n++;return n}
@@ -1487,7 +1581,7 @@ function fixedInMonth(m){return sum(alive(db.fixed).filter(f=>f.startMonth<=m&&(
 function fixedTotal(){if(period!=='all'){if(isWeek()){const [a,b]=weekRange(period,wk);return fixedInMonth(period)*(b-a+1)/daysIn(period)}return fixedInMonth(period)}const ms=[...alive(db.sales).map(s=>s.date.slice(0,7)),...alive(db.expenses).map(e=>e.date.slice(0,7)),...alive(db.fixed).map(f=>f.startMonth)].filter(Boolean).sort();if(!ms.length)return 0;let m=ms[0],t=0,g=0;const end=curMonth();while(m<=end&&g++<600){t+=fixedInMonth(m);m=addMonth(m,1)}return t}
 function stats(){
   const sales=alive(db.sales).filter(s=>inPeriod(s.date)), exps=alive(db.expenses).filter(e=>inPeriod(e.date));
-  const ca=sum(sales,s=>s.amount), cost=sum(sales,s=>s.cost), credit=sum(sales.filter(s=>s.status==='credit'),s=>s.amount);
+  const ca=sum(sales,s=>s.amount), cost=sum(sales,s=>s.cost), credit=sum(sales,restOf);
   const varExp=sum(exps,e=>e.amount), fixed=fixedTotal(), charges=varExp+fixed, net=ca-cost-charges;
   const members=alive(db.members), per={};
   members.forEach(m=>per[m.id]={m,count:0,ca:0,direct:0,own:0,comm:0,share:0,total:0});
@@ -1512,7 +1606,7 @@ function stats(){
   let left=tgt-sum(list,x=>x.total);list.slice().sort((a,b)=>(b.exact-Math.floor(b.exact+1e-9))-(a.exact-Math.floor(a.exact+1e-9))||b.exact-a.exact).forEach(x=>{if(left>0){x.total++;left--}});
   list.sort((a,b)=>b.total-a.total);
   const bySvc={}, byMethod={};
-  sales.forEach(s=>{const k=s.label;bySvc[k]=bySvc[k]||{label:k,count:0,amount:0};bySvc[k].count+=+s.qty||1;bySvc[k].amount+=+s.amount||0;byMethod[s.method]=(byMethod[s.method]||0)+(+s.amount||0)});
+  sales.forEach(s=>{const k=s.label;bySvc[k]=bySvc[k]||{label:k,count:0,amount:0};bySvc[k].count+=+s.qty||1;bySvc[k].amount+=+s.amount||0;const bm=(m,a)=>{if(a>0)byMethod[m]=(byMethod[m]||0)+a},pv=Math.min(+s.amount||0,sum(paysOf(s),x=>x.amount));let left=pv;paysOf(s).forEach(x=>{const a=Math.min(left,+x.amount||0);bm(x.method,a);left-=a});bm(s.method,s.status==='credit'?0:(+s.amount||0)-pv)});
   return {sales,exps,ca,cost,credit,varExp,fixed,charges,net,commune,communeNet,unassigned,per:list,top:Object.values(bySvc).sort((a,b)=>b.amount-a.amount),byMethod};
 }
 
@@ -1801,7 +1895,7 @@ function render(){
   SHOW_ACT=false;
   if(!db.me){document.body.classList.add('nonav');app.innerHTML=vOnboard();return}
   document.body.classList.remove('nonav');
-  const V={home:vHome,sales:vSales,charges:vCharges,team:vTeam,more:vMore,guide:vGuide,agenda:vAgenda}[view]||vHome;
+  const V={home:vHome,sales:vSales,credits:vCredits,charges:vCharges,team:vTeam,more:vMore,guide:vGuide,agenda:vAgenda}[view]||vHome;
   app.innerHTML=header()+'<main class="wrap">'+trialBar()+V()+'</main>'+nav();hSync();
 }
 function header(){const role=isTeam()?(db.centralizer?' · responsable':' · membre'):'';
@@ -1956,7 +2050,8 @@ function vHome(){
   const goal=+db.shared.goal||0;
   if(goal>0&&period!=='all'&&!isWeek()){const p=Math.min(100,st.ca/goal*100);h+=card('<div class="row"><b>🎯 Objectif du mois</b><b>'+Math.round(p)+' %</b></div><div class="progress"><i style="width:'+p+'%"></i></div><small class="muted">'+fmt(st.ca)+' sur '+fmt(goal)+(p<100?' · reste '+fmt(goal-st.ca):' · objectif atteint 🎉')+'</small>')}
   if(team){const me=st.per.find(x=>x.m.id===db.me.id);if(me)h+=card('<div class="row"><b>💼 Mes gains</b><b style="font-size:20px" class="'+(me.total<0?'neg':'')+'">'+fmt(me.total)+'</b></div>'+(isFixed()?(me.comm?'<div class="sum-line"><span>Ma commission ('+((db.shared.fixedComm||{})[db.me.id]||0)+' % de mes ventes)</span><b>'+fmt(me.comm)+'</b></div>':'')+'<div class="sum-line"><span>Mon pourcentage : '+((db.shared.fixedPct||{})[db.me.id]||0)+' % '+(me.comm||+((db.shared.fixedComm||{})[db.me.id])?'du reste':'du bénéfice net')+'</span><b>'+fmt(me.share)+'</b></div><div class="sum-line"><span>Mes ventes</span><b>'+me.count+' · '+fmt(me.ca)+'</b></div>':'<div class="sum-line"><span>Part sur mes '+me.count+' vente'+(me.count>1?'s':'')+'</span><b>'+fmt(me.direct)+'</b></div><div class="sum-line"><span>Ma part de la caisse commune</span><b>'+fmt(me.share)+'</b></div>'))}
-  if(st.credit>0)h+='<button class="card alert" data-act="goCredit">💳 <span>À encaisser (ventes à crédit)</span><b>'+fmt(st.credit)+' ›</b></button>';
+  const D=debtors();if(D.length){const tot=sum(D,x=>x.rest),late=sum(D,x=>x.late);h+='<button class="card alert" data-act="goCredit">💳 <span><b>À encaisser</b><small class="muted" style="display:block">'+D.length+' client'+(D.length>1?'s':'')+(late?' · <b class="neg">'+fmt(late)+' en retard</b>':'')+'</small></span><b>'+fmt(tot)+' ›</b></button>'}
+  const low=alive(db.services).filter(stockLow);if(low.length)h+='<button class="card alert" data-act="goStock">📦 <span><b>Stock à surveiller</b><small class="muted" style="display:block">'+low.slice(0,3).map(v=>esc(v.name)+' : '+stockOf(v)).join(' · ')+(low.length>3?' · …':'')+'</small></span><b>›</b></button>';
   if(!st.sales.length){h+='<div class="empty"><div class="e">🧾</div><b>Aucune vente sur cette période</b><p class="small">Appuyez sur <b>+</b> en bas pour enregistrer votre première vente.</p></div>'}
   else{
     h+=chartCard(st);
@@ -1987,7 +2082,7 @@ function reportText(){const st=stats(),biz=db.shared.bizName||'Nexus Track';
 
 /* ---------- Ventes ---------- */
 function vSales(){const chip=(f,l)=>'<button class="chip '+(salesFilter.f===f?'on':'')+'" data-act="filt" data-f="'+f+'">'+l+'</button>';
-  return periodBar()+'<input id="q" type="search" placeholder="🔍 Rechercher (client, service, membre…)" value="'+esc(salesFilter.q)+'" style="margin-top:12px"><div class="chips">'+chip('all','Toutes')+(isTeam()?chip('me','Les miennes'):'')+chip('credit','💳 Crédits')+'</div><div id="salesList">'+salesList()+'</div>'}
+  return periodBar()+'<input id="q" type="search" placeholder="🔍 Rechercher (client, service, membre…)" value="'+esc(salesFilter.q)+'" style="margin-top:12px"><div class="chips">'+chip('all','Toutes')+(isTeam()?chip('me','Les miennes'):'')+chip('credit','💳 Crédits')+'<button class="chip" data-act="goCredit">👤 Par client</button></div><div id="salesList">'+salesList()+'</div>'}
 function salesList(){
   let list=alive(db.sales).filter(s=>inPeriod(s.date));const q=salesFilter.q.toLowerCase().trim();
   if(salesFilter.f==='me')list=list.filter(s=>s.memberId===db.me.id);
@@ -2000,7 +2095,7 @@ function salesList(){
   Object.keys(groups).forEach(d=>{const g=groups[d];h+='<div class="day"><span>'+esc(dayLabel(d))+'</span><b>'+fmt(sum(g,s=>s.amount))+'</b></div>';
     g.forEach(s=>{const unsent=s.by===db.me.id&&s.updatedAt>db.lastSentAt&&isTeam();
       const sub=[isTeam()?memberName(s.memberId,s.memberName):'',s.client,METHODS[s.method]].filter(Boolean).map(esc).join(' · ');
-      h+='<button class="li" data-act="saleDetail" data-id="'+s.id+'"><div class="av">'+esc(initials(s.label))+'</div><div class="grow"><b>'+esc(s.label)+(s.qty>1?' ×'+s.qty:'')+'</b><small>'+(sub||'—')+'</small></div><div class="right"><b>'+fmt(s.amount)+'</b>'+(s.solo&&isTeam()?'<span class="badge">🙋 perso</span>':'')+(s.status==='credit'?'<span class="badge warn">crédit</span>':'')+(unsent?'<span class="badge">à envoyer</span>':'')+'</div></button>'})});
+      h+='<button class="li" data-act="saleDetail" data-id="'+s.id+'"><div class="av">'+esc(initials(s.label))+'</div><div class="grow"><b>'+esc(s.label)+(s.qty>1?' ×'+s.qty:'')+'</b><small>'+(sub||'—')+'</small></div><div class="right"><b>'+fmt(s.amount)+'</b>'+(s.solo&&isTeam()?'<span class="badge">🙋 perso</span>':'')+(s.status==='credit'?'<span class="badge warn">'+(isLate(s)?'en retard':'crédit')+(paidOf(s)?' · reste '+fmt(restOf(s)):'')+'</span>':'')+(unsent?'<span class="badge">à envoyer</span>':'')+'</div></button>'})});
   return h+'</div>';
 }
 function saleForm(id){
@@ -2009,13 +2104,14 @@ function saleForm(id){
   const memberSel=team&&db.centralizer&&mems.length>1?'<label>Réalisé par</label><select name="memberId">'+mems.map(m=>'<option value="'+m.id+'" '+((s?s.memberId:db.me.id)===m.id?'selected':'')+'>'+esc(m.name)+'</option>').join('')+'</select>':'';
   modal('<form data-form="sale" data-id="'+(id||'')+'">'+sheetHead(s?'Modifier la vente':'Nouvelle vente')+
   '<label>Date</label><input name="date" type="date" required max="'+today()+'" value="'+(s?s.date:today())+'"><div class="btns" style="margin-top:6px"><button type="button" class="btn sm" data-act="setDate" data-d="0">Aujourd\'hui</button><button type="button" class="btn sm" data-act="setDate" data-d="-1">Hier</button><button type="button" class="btn sm" data-act="setDate" data-d="-2">Avant-hier</button></div>'+
-  (svcs.length?'<label>Service</label><div class="svc-grid">'+svcs.map(x=>'<button type="button" class="svc '+(s&&s.serviceId===x.id?'on':'')+'" data-act="pickSvc" data-id="'+x.id+'"><b>'+esc(x.name)+'</b><small>'+fmt(x.price)+'</small></button>').join('')+'<button type="button" class="svc '+(s&&!s.serviceId?'on':'')+'" data-act="pickSvc" data-id=""><b>✏️ Autre</b><small>libellé libre</small></button></div>':'<p class="muted small">💡 Ajoutez vos services dans ⚙️ › Catalogue : le prix se remplira tout seul.</p>')+
+  (svcs.length?'<label>Service</label><div class="svc-grid">'+svcs.map(x=>'<button type="button" class="svc '+(s&&s.serviceId===x.id?'on':'')+'" data-act="pickSvc" data-id="'+x.id+'"><b>'+esc(x.name)+'</b><small>'+fmt(x.price)+(hasStock(x)?' · reste '+stockOf(x):'')+'</small></button>').join('')+'<button type="button" class="svc '+(s&&!s.serviceId?'on':'')+'" data-act="pickSvc" data-id=""><b>✏️ Autre</b><small>libellé libre</small></button></div>':'<p class="muted small">💡 Ajoutez vos services dans ⚙️ › Catalogue : le prix se remplira tout seul.</p>')+
   '<input type="hidden" name="serviceId" value="'+esc(s?s.serviceId:'')+'">'+
   '<label>Libellé</label><input name="label" required maxlength="60" value="'+esc(s?s.label:'')+'" placeholder="Ex : Pack Android">'+
   '<div class="g2"><div><label>Prix unitaire</label><input name="unit" type="text" inputmode="decimal" autocomplete="off" required value="'+(s?s.unit:'')+'"></div><div><label>Quantité</label><input name="qty" type="number" inputmode="numeric" min="1" step="1" value="'+(s?s.qty:1)+'"></div></div>'+
   '<div class="total-line"><span>Total</span><b id="saleTotal">'+fmt(s?s.amount:0)+'</b></div>'+
   '<label>Paiement</label><div class="seg">'+Object.entries(METHODS).map(([k,v])=>'<label><input type="radio" name="method" value="'+k+'" '+(method===k?'checked':'')+'><span>'+v+'</span></label>').join('')+'</div>'+
   '<label>Statut</label><div class="seg"><label><input type="radio" name="status" value="paid" '+(status!=='credit'?'checked':'')+'><span>✅ Payé</span></label><label><input type="radio" name="status" value="credit" '+(status==='credit'?'checked':'')+'><span>💳 À crédit</span></label></div>'+
+  '<div id="crBox" class="g2'+(status==='credit'?'':' hidden')+'"><div>'+(s?'<label>Déjà versé</label><input value="'+fmt(s.status==='credit'?paidOf(s):0)+'" disabled>':'<label>Avance versée</label><input name="avance" type="text" inputmode="decimal" autocomplete="off" placeholder="0">')+'</div><div><label>À payer avant le</label><input name="dueDate" type="date" value="'+esc(s&&s.dueDate||'')+'"></div></div>'+
   '<div class="g2"><div><label>Client (optionnel)</label><input name="client" maxlength="40" value="'+esc(s?s.client:'')+'"></div><div><label>Téléphone</label><input name="phone" type="tel" inputmode="tel" maxlength="20" value="'+esc(s?s.phone:'')+'"></div></div>'+memberSel+
   (team&&isBoss()?'<label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:600"><input type="checkbox" name="solo" value="1" style="width:auto;margin-top:3px" '+(s&&s.solo?'checked':'')+'><span>🙋 Vente personnelle : 100 % pour celui qui l\'a réalisée (non répartie)</span></label>':'')+
   '<details '+(s&&(s.cost||s.note)?'open':'')+'><summary>Plus d\'options (coût, note)</summary><div class="g2"><div><label>Coût de revient</label><input name="cost" type="text" inputmode="decimal" autocomplete="off" value="'+(s?s.cost||0:0)+'"></div><div></div></div><label>Note</label><input name="note" maxlength="120" value="'+esc(s?s.note:'')+'"></details>'+
@@ -2025,9 +2121,49 @@ function updateTotal(f){const u=money(f.elements.unit.value),q=Math.max(1,+f.ele
 function saleDetail(id){const s=db.sales.find(x=>x.id===id);if(!s)return;const can=canEdit(s),team=isTeam();
   const kv=(k,v)=>v?'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>':'';
   modal(sheetHead(esc(s.label)+(s.qty>1?' ×'+s.qty:''))+'<div class="total-line"><span>'+(s.status==='credit'?'💳 À crédit':'✅ Payé')+'</span><b>'+fmt(s.amount)+'</b></div>'+
+  (paysOf(s).length||s.status==='credit'?'<div class="sum-line"><span>Déjà versé</span><b>'+fmt(paidOf(s))+'</b></div>'+paysOf(s).map(x=>'<div class="sum-line small"><span>'+esc(dayLabel(x.date))+' · '+esc(METHODS[x.method]||'')+'</span><span>'+fmt(x.amount)+(can?' <button class="btn sm" style="min-height:30px;padding:0 9px;margin-left:6px" data-act="delPay" data-id="'+s.id+'" data-p="'+esc(x.id)+'" aria-label="Annuler ce versement">✕</button>':'')+'</span></div>').join('')+(s.status==='credit'?'<div class="sum-line strong"><span>Reste à payer</span><b>'+fmt(restOf(s))+'</b></div>':''):'')+(s.status==='credit'&&s.dueDate?kv('À payer avant le',esc(longDate(s.dueDate))):'')+
   kv('Date',esc(cap(longDate(s.date))))+(team?kv('Réalisé par',esc(memberName(s.memberId,s.memberName))):'')+kv('Client',esc(s.client))+kv('Téléphone',esc(s.phone))+kv('Paiement',METHODS[s.method]||'')+(s.qty>1?kv('Prix unitaire',fmt(s.unit)):'')+(s.cost?kv('Coût de revient',fmt(s.cost)):'')+(team?(s.solo?kv('Répartition','🙋 100 % '+esc(memberName(s.memberId,s.memberName))+' (vente perso)'):kv('Part '+role().n,pctFor(s)+' %')):'')+kv('Note',esc(s.note))+
-  '<div class="btns">'+(s.status==='credit'&&can?'<button class="btn pri" data-act="paySale" data-id="'+s.id+'">✅ Marquer payé</button>':'')+'<button class="btn" data-act="receipt" data-id="'+s.id+'">🧾 Reçu</button>'+(can?'<button class="btn" data-act="editSale" data-id="'+s.id+'">✏️ Modifier</button><button class="btn danger" data-act="delSale" data-id="'+s.id+'" aria-label="Supprimer">🗑️</button>':'')+'</div>'+
+  '<div class="btns">'+(s.status==='credit'&&can?'<button class="btn pri" data-act="collect" data-id="'+s.id+'">💰 Encaisser</button>':'')+'<button class="btn" data-act="receipt" data-id="'+s.id+'">🧾 Reçu</button>'+(can?'<button class="btn" data-act="editSale" data-id="'+s.id+'">✏️ Modifier</button><button class="btn danger" data-act="delSale" data-id="'+s.id+'" aria-label="Supprimer">🗑️</button>':'')+'</div>'+
   (can?'':'<p class="muted small">Seul l\'auteur ou le responsable peut modifier cette vente.</p>'))}
+
+/* ---------- Carnet de crédits ---------- */
+function vCredits(){const D=debtors(),tot=sum(D,x=>x.rest),late=sum(D,x=>x.late);
+  let h='<button class="btn sm" data-act="go" data-v="home" style="margin-top:12px">← Retour</button><section class="hero"><small>À encaisser, toutes périodes</small><div class="big">'+fmt(tot)+'</div><div class="hero-grid two"><div><small>Clients</small><b>'+D.length+'</b></div><div><small>En retard</small><b>'+fmt(late)+'</b></div></div></section>';
+  if(!D.length)return h+'<div class="empty"><div class="e">✅</div><b>Personne ne vous doit d\'argent</b><p class="small">Quand vous enregistrez une vente « À crédit », le client apparaît ici avec le montant qu\'il reste à payer.</p></div>';
+  return h+'<div class="list">'+D.map(g=>'<button class="li" data-act="debtor" data-k="'+esc(g.key)+'"><div class="av">'+esc(initials(g.name))+'</div><div class="grow"><b>'+esc(g.name)+'</b><small>'+g.sales.length+' vente'+(g.sales.length>1?'s':'')+' · depuis le '+esc(shortDate(g.old))+'</small></div><div class="right"><b>'+fmt(g.rest)+'</b>'+(g.late?'<span class="badge warn">en retard</span>':'')+'</div></button>').join('')+'</div>'}
+const shortDate=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+function debtorSheet(k){const g=debtors().find(x=>x.key===k);if(!g){closeModal();return}const can=g.sales.some(canEdit);
+  modal(sheetHead(esc(g.name))+(g.phone?'<p class="muted small" style="margin:0">'+esc(g.phone)+'</p>':'')+'<div class="total-line"><span>Reste à payer</span><b>'+fmt(g.rest)+'</b></div>'+
+  g.sales.map(s=>'<button class="li" data-act="saleDetail" data-id="'+s.id+'"><div class="grow"><b>'+esc(s.label)+(s.qty>1?' ×'+s.qty:'')+'</b><small>'+esc(shortDate(s.date))+(paidOf(s)?' · versé '+fmt(paidOf(s))+' sur '+fmt(s.amount):'')+'</small></div><div class="right"><b>'+fmt(restOf(s))+'</b>'+(s.dueDate?'<span class="badge'+(isLate(s)?' warn':'')+'">avant le '+esc(shortDate(s.dueDate))+'</span>':'')+'</div></button>').join('')+
+  '<div class="btns">'+(can?'<button class="btn pri" data-act="collect" data-k="'+esc(k)+'">💰 Encaisser</button>':'')+'<button class="btn" data-act="remind" data-k="'+esc(k)+'">💬 Envoyer un rappel</button></div>')}
+function collectForm(k,id){const s=id?db.sales.find(x=>x.id===id):null,g=k?debtors().find(x=>x.key===k):null,L=s?[s]:g?g.sales.filter(canEdit):[];const tot=sum(L,restOf);if(!tot)return;
+  modal('<form data-form="collect" data-k="'+esc(k||'')+'" data-id="'+(id||'')+'">'+sheetHead('Encaisser')+'<div class="total-line"><span>Reste à payer</span><b>'+fmt(tot)+'</b></div><label>Montant reçu</label><input name="amount" type="text" inputmode="decimal" autocomplete="off" required value="'+tot+'"><label>Date</label><input name="date" type="date" required max="'+today()+'" value="'+today()+'"><label>Paiement</label><div class="seg">'+Object.entries(METHODS).map(([m,v],i)=>'<label><input type="radio" name="method" value="'+m+'" '+(i?'':'checked')+'><span>'+v+'</span></label>').join('')+'</div>'+(L.length>1?'<p class="muted small">Le montant règle d\'abord les ventes les plus anciennes.</p>':'')+'<button class="btn pri block">Enregistrer le paiement</button></form>')}
+function remindText(g){return 'Bonjour'+(g.name!==g.phone&&g.name!=='Client non précisé'?' '+g.name:'')+',\n\nPetit rappel de la part de '+(db.shared.bizName||'notre équipe')+' : il reste '+fmt(g.rest)+' à régler.\n\n'+g.sales.map(s=>'- '+s.label+(s.qty>1?' × '+s.qty:'')+' ('+shortDate(s.date)+') : '+fmt(restOf(s))).join('\n')+'\n\nMerci d\'avance.'}
+/* ---------- Reçu en image ---------- */
+let RC=null;
+const receiptNo=s=>'R-'+String(s.date).replace(/-/g,'').slice(2)+'-'+String(s.id).slice(-4).toUpperCase();
+function drawReceipt(s){const T=x=>TLL.lang()==='en'?TLL.tr(x):x,r=restOf(s),pd=paidOf(s),W=1080,M=84,rows=[],R=(a,b,o)=>rows.push([T(a),b,o||{}]);
+  R('Date',cap(shortDate(s.date)));if(s.client)R('Client',s.client);R('Article',s.label);if(s.qty>1){R('Quantité',String(s.qty));R('Prix unitaire',fmt(s.unit))}
+  if(paysOf(s).length)paysOf(s).forEach(x=>R('Versement du '+shortDate(x.date),fmt(x.amount)+' · '+T(METHODS[x.method]||'')));else if(!r)R('Paiement',T(METHODS[s.method]||''));
+  if(r&&s.dueDate)R('À payer avant le',shortDate(s.dueDate));
+  const c=document.createElement('canvas'),x=c.getContext('2d'),F='system-ui,-apple-system,Roboto,"Segoe UI",sans-serif';
+  const wrap=(t,w)=>{const o=[];let l='';String(t).split(/\s+/).forEach(k=>{while(x.measureText(k).width>w){let n=k.length;while(n>1&&x.measureText(k.slice(0,n)).width>w)n--;if(l){o.push(l);l=''}o.push(k.slice(0,n));k=k.slice(n)}const n=l?l+' '+k:k;if(x.measureText(n).width>w){o.push(l);l=k}else l=n});o.push(l);return o};
+  x.font='600 38px '+F;const LR=rows.map(q=>wrap(q[1],540)),rh=LR.map(l=>40+l.length*48);
+  x.font='800 58px '+F;const biz=wrap(db.shared.bizName||'Nexus Track',W-2*M).slice(0,2),top=150+biz.length*66+(db.shared.bizPhone?50:0);
+  const H=top+190+rh.reduce((a,b)=>a+b,0)+(r?320:230)+170;c.width=W;c.height=H;
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#16233F';x.fillRect(0,0,W,top);x.textBaseline='alphabetic';x.fillStyle='#fff';x.font='800 58px '+F;
+  let y=124;biz.forEach(l=>{x.fillText(l,M,y);y+=66});if(db.shared.bizPhone){x.font='500 34px '+F;x.fillStyle='#C9CFE2';x.fillText(db.shared.bizPhone,M,y-8)}
+  y=top+92;x.fillStyle='#16233F';x.font='800 46px '+F;x.fillText(T(r?(pd?'Reçu d\'acompte':'Montant à payer'):'Reçu'),M,y);x.font='500 32px '+F;x.fillStyle='#667085';x.textAlign='right';x.fillText(receiptNo(s),W-M,y);x.textAlign='left';y+=48;
+  rows.forEach((q,i)=>{x.fillStyle='#E4E7EE';x.fillRect(M,y,W-2*M,2);x.fillStyle='#667085';x.font='500 36px '+F;const lab=wrap(q[0],340);lab.slice(0,2).forEach((l,j)=>x.fillText(l,M,y+54+j*42));x.fillStyle='#16233F';x.font='600 38px '+F;x.textAlign='right';LR[i].forEach((l,j)=>x.fillText(l,W-M,y+54+j*48));x.textAlign='left';y+=Math.max(rh[i],lab.length>1?124:0)});
+  y+=24;const box=(l,v,bg,fg,h,fs)=>{x.fillStyle=bg;x.beginPath();if(x.roundRect)x.roundRect(M,y,W-2*M,h,24);else x.rect(M,y,W-2*M,h);x.fill();x.fillStyle=fg;x.font='600 38px '+F;x.fillText(T(l),M+36,y+h/2+13);x.font='800 '+fs+'px '+F;x.textAlign='right';x.fillText(v,W-M-36,y+h/2+fs*.35);x.textAlign='left';y+=h+18};
+  if(r){box('Total',fmt(s.amount),'#F3F4FA','#16233F',96,44);box('Reste à payer',fmt(r),'#FFF1DC','#8A4B00',130,58)}else box('Total payé',fmt(s.amount),'#E4F6EC','#0B6B3A',140,62);
+  x.fillStyle='#667085';x.font='500 32px '+F;x.textAlign='center';x.fillText(T('Merci pour votre confiance'),W/2,y+62);x.font='500 24px '+F;x.fillStyle='#98A2B3';x.fillText('Nexus Track · thousandlabs.github.io/Nexus-Track',W/2,y+110);
+  /* hauteur réelle : on recadre à la fin du contenu */
+  const o=document.createElement('canvas');o.width=W;o.height=Math.min(H,Math.round(y+150));o.getContext('2d').drawImage(c,0,0);return o}
+function saveBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function receiptSheet(s){const c=drawReceipt(s);RC=null;c.toBlob(b=>{RC={blob:b,name:receiptNo(s)+'.png'}},'image/png');
+  modal(sheetHead('🧾 Reçu')+'<img src="'+c.toDataURL('image/png')+'" alt="Reçu" style="display:block;width:100%;max-width:360px;margin:10px auto;border:1px solid var(--line);border-radius:14px"><button class="btn pri block" data-act="rcImg">📤 Partager l\'image</button><div class="btns"><button class="btn" data-act="rcText" data-id="'+s.id+'">💬 Message WhatsApp</button><button class="btn" data-act="rcSave">📥 Télécharger</button></div>')}
+async function shareReceipt(){if(!RC)return;const f=new File([RC.blob],RC.name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}saveBlob(RC.blob,RC.name);toast('Image téléchargée : envoyez-la depuis WhatsApp')}
 
 /* ---------- Charges ---------- */
 function vCharges(){const st=stats(),boss=isBoss(),all=period==='all';let h=periodBar();
@@ -2110,9 +2246,9 @@ function receiveModal(){modal(sheetHead('📥 Recevoir des données')+'<button c
 /* ---------- Réglages ---------- */
 function vMore(){const boss=isBoss(),svcs=alive(db.services),dis=boss?'':'disabled';let h='';
   h+='<button class="card li" data-act="go" data-v="guide" style="width:100%;margin-top:12px"><div class="av">📘</div><div class="grow"><b>Guide d\'utilisation</b><small>Tout ce qu\'il faut savoir pour bien utiliser Nexus Track</small></div><b>›</b></button>';
-  h+='<h2 class="sec">Profil & business</h2><form class="card" data-form="profile" style="margin-top:8px"><label style="margin-top:0">Votre prénom</label><input name="name" required maxlength="30" value="'+esc(db.me.name)+'"><label>Nom du business</label><input name="biz" maxlength="40" value="'+esc(db.shared.bizName)+'" '+dis+'><div class="g2"><div><label>Objectif mensuel (CA)</label><input name="goal" type="text" inputmode="decimal" autocomplete="off" value="'+(+db.shared.goal||'')+'" placeholder="0 = aucun" '+dis+'></div><div><label>Devise</label><input name="currency" maxlength="5" value="'+esc(db.shared.currency)+'" '+dis+'></div></div>'+(boss?'':'<p class="muted small">🔒 Nom, objectif et devise sont gérés par le responsable.</p>')+'<button class="btn pri block">Enregistrer</button></form>';
-  h+='<h2 class="sec">Catalogue de services</h2><div class="card" style="margin-top:8px">'+(boss?'<button class="btn block" data-act="serviceForm" style="margin-top:0">＋ Ajouter un service</button>':'<p class="muted small" style="margin:0 0 6px">🔒 Le catalogue est géré par le responsable.</p>')+
-    (svcs.length?svcs.map(x=>'<button class="li" '+(boss?'data-act="serviceForm" data-id="'+x.id+'"':'')+'><div class="av">'+esc(initials(x.name))+'</div><div class="grow"><b>'+esc(x.name)+(x.active===false?' · masqué':'')+'</b><small>'+([+x.cost?'coût '+fmt(x.cost):'',x.pct!==''&&x.pct!=null?role().n+' '+x.pct+' %':''].filter(Boolean).join(' · ')||'prix par défaut')+'</small></div><b>'+fmt(x.price)+'</b></button>').join(''):'<p class="muted small">Aucun service pour l\'instant.</p>')+'</div>';
+  h+='<h2 class="sec">Profil & business</h2><form class="card" data-form="profile" style="margin-top:8px"><label style="margin-top:0">Votre prénom</label><input name="name" required maxlength="30" value="'+esc(db.me.name)+'"><label>Nom du business</label><input name="biz" maxlength="40" value="'+esc(db.shared.bizName)+'" '+dis+'><label>Téléphone affiché sur les reçus</label><input name="bizPhone" type="tel" inputmode="tel" maxlength="24" value="'+esc(db.shared.bizPhone||'')+'" '+dis+'><div class="g2"><div><label>Objectif mensuel (CA)</label><input name="goal" type="text" inputmode="decimal" autocomplete="off" value="'+(+db.shared.goal||'')+'" placeholder="0 = aucun" '+dis+'></div><div><label>Devise</label><input name="currency" maxlength="5" value="'+esc(db.shared.currency)+'" '+dis+'></div></div>'+(boss?'':'<p class="muted small">🔒 Nom, objectif et devise sont gérés par le responsable.</p>')+'<button class="btn pri block">Enregistrer</button></form>';
+  h+='<h2 class="sec" id="catalogue" style="scroll-margin-top:80px">Catalogue de services</h2><div class="card" style="margin-top:8px">'+(boss?'<button class="btn block" data-act="serviceForm" style="margin-top:0">＋ Ajouter un service</button>':'<p class="muted small" style="margin:0 0 6px">🔒 Le catalogue est géré par le responsable.</p>')+
+    (svcs.length?svcs.map(x=>'<button class="li" '+(boss?'data-act="serviceForm" data-id="'+x.id+'"':'')+'><div class="av">'+esc(initials(x.name))+'</div><div class="grow"><b>'+esc(x.name)+(x.active===false?' · masqué':'')+'</b><small>'+([hasStock(x)?'stock '+stockOf(x):'',+x.cost?'coût '+fmt(x.cost):'',x.pct!==''&&x.pct!=null?role().n+' '+x.pct+' %':''].filter(Boolean).join(' · ')||'prix par défaut')+'</small></div><b>'+fmt(x.price)+'</b></button>').join(''):'<p class="muted small">Aucun service pour l\'instant.</p>')+'</div>';
   h+='<h2 class="sec">Mode de travail</h2><div class="card" style="margin-top:8px"><div class="seg"><label><input type="radio" name="appmode" value="solo" '+(!isTeam()?'checked':'')+'><span>🙋 Solo</span></label><label><input type="radio" name="appmode" value="team" '+(isTeam()?'checked':'')+'><span>👥 Équipe</span></label></div>'+
     (isTeam()?'<label class="switch"><span>Je suis le responsable<br><small class="muted" style="font-weight:400">Je reçois les ventes, je gère le catalogue et la répartition</small></span><input type="checkbox" name="centralizer" '+(db.centralizer?'checked':'')+'></label>':'')+'</div>';
   h+='<h2 class="sec">Langue</h2><div class="card" style="margin-top:8px">'+TLL.switcher(true)+'</div>';
@@ -2128,7 +2264,10 @@ function vGuide(){const r=role(),G=(t,b)=>card('<b>'+t+'</b>'+b),P=x=>'<p class=
   let h='<button class="btn sm" data-act="go" data-v="home" style="margin-top:12px">← Retour</button><h2 style="margin:14px 0 4px">📘 Guide</h2><p class="muted small" style="margin:0 0 4px">Tout ce qu\'il faut savoir pour bien utiliser Nexus Track.</p>';
   h+=G('🎯 À quoi sert Nexus Track',P('Nexus Track enregistre vos ventes et vos charges, calcule votre bénéfice et répartit automatiquement les gains entre les membres de l\'équipe, au franc près. Pas de compte à créer, pas d\'abonnement, et l\'appli fonctionne même sans Internet.'));
   h+=G('🚀 Pour démarrer',P('1. À la première ouverture, choisissez « Créer mon espace » (vous devenez le <b>responsable</b>) ou « Rejoindre une équipe » avec le code envoyé par le responsable.')+P('2. Choisissez <b>Solo</b> si vous travaillez seul(e), ou <b>Équipe</b> pour partager les ventes et les gains. Vous pouvez changer dans ⚙️ Réglages → Mode de travail.')+P('3. Le responsable remplit le <b>catalogue de services</b> (⚙️ Réglages) et choisit la <b>règle de répartition</b> (onglet Équipe).'));
-  h+=G('🧾 Enregistrer une vente',P('Touchez le bouton <b>+</b> en bas de l\'écran, choisissez un service du catalogue (le prix se remplit tout seul), ajustez la quantité et le moyen de paiement (espèces, Wave, Orange Money, Free Money…).')+P('<b>À crédit</b> : si le client paiera plus tard, la vente apparaît dans « À encaisser » sur l\'accueil. Touchez la vente puis « Marquer payé » quand l\'argent est reçu.')+P('<b>Client et téléphone</b> (facultatifs) : permettent d\'envoyer un <b>reçu</b> par WhatsApp depuis le détail de la vente.')+P('<b>Coût de revient</b> (dans « Plus d\'options ») : ce que la vente vous a coûté (produit, matériel). Il est retiré avant tout partage.')+P('<b>Vente personnelle</b> (responsable) : 100 % pour celui qui l\'a réalisée, elle n\'est pas répartie.')+P('Pour corriger ou supprimer une vente, touchez-la dans l\'onglet Ventes.'));
+  h+=G('🧾 Enregistrer une vente',P('Touchez le bouton <b>+</b> en bas de l\'écran, choisissez un service du catalogue (le prix se remplit tout seul), ajustez la quantité et le moyen de paiement (espèces, Wave, Orange Money, Free Money…).')+P('<b>À crédit</b> : si le client paiera plus tard, choisissez « À crédit ». Vous pouvez noter une <b>avance</b> et une date limite de paiement.')+P('<b>Client et téléphone</b> (facultatifs) : permettent de retrouver ce que chaque client vous doit et de lui envoyer un <b>reçu</b>.')+P('<b>Coût de revient</b> (dans « Plus d\'options ») : ce que la vente vous a coûté (produit, matériel). Il est retiré avant tout partage.')+P('<b>Vente personnelle</b> (responsable) : 100 % pour celui qui l\'a réalisée, elle n\'est pas répartie.')+P('Pour corriger ou supprimer une vente, touchez-la dans l\'onglet Ventes.'));
+  h+=G('💳 Le carnet de crédits',P('Sur l\'accueil, « À encaisser » ouvre la liste des clients qui vous doivent de l\'argent, toutes périodes confondues. Les paiements en retard sont signalés.')+P('Touchez un client puis <b>Encaisser</b> : saisissez le montant reçu, même partiel. Il règle d\'abord les ventes les plus anciennes.')+P('<b>Envoyer un rappel</b> prépare un message WhatsApp avec le détail de ce qui reste à payer. Rien ne part sans vous.')+P('Une erreur ? Ouvrez la vente et annulez le versement avec la croix.'));
+  h+=G('🧾 Les reçus',P('Dans le détail d\'une vente, <b>Reçu</b> crée une image avec le nom de votre business, un numéro, le détail et le reste à payer. Partagez-la sur WhatsApp ou téléchargez-la.')+P('Le numéro de téléphone affiché sur les reçus se règle dans ⚙️ Réglages → Profil & business.'));
+  h+=G('📦 Le stock',P('Dans ⚙️ Réglages → Catalogue, indiquez la quantité <b>en stock</b> d\'un article. Chaque vente choisie depuis le catalogue la diminue, et l\'accueil vous alerte quand il en reste peu.')+P('Après un réapprovisionnement, saisissez le nouveau total. Laissez vide pour les services qui n\'ont pas de stock.'));
   h+=G('📉 Les charges',P('<b>Charges fixes</b> : wifi, loyer, abonnements… Saisies une seule fois, elles sont comptées automatiquement chaque mois. « Arrêter » les stoppe à partir du mois suivant en gardant l\'historique.')+P('<b>Dépenses</b> : les achats ponctuels, à saisir le jour où ils ont lieu.')+P('Les charges sont payées par la caisse commune avant le partage des gains.'));
   h+=G('📊 Le bilan',P('<b>Bénéfice net</b> = ventes − coûts de revient − charges.')+P('Sous la barre de période, choisissez <b>📅 Par mois</b> ou <b>🗓️ Par semaine</b>, puis utilisez les flèches ‹ › pour changer de période. Touchez le libellé pour voir <b>toute la période</b>.')+P('Semaines : S1 du 1 au 7, S2 du 8 au 14, S3 du 15 au 21, S4 du 22 au 28, S5 du 29 à la fin du mois. En vue semaine, les charges fixes sont comptées au prorata des jours et l\'objectif du mois est masqué.')+P('« 📲 Partager le bilan sur WhatsApp » envoie un résumé de la période affichée. L\'objectif mensuel de chiffre d\'affaires se règle dans ⚙️ Réglages.'));
   h+=G('⚖️ La répartition des gains',P('<b>🤝 Vendeur + caisse</b> : sur chaque vente (après le coût de revient), un pourcentage va '+r.a+' qui l\'a réalisée, le reste va dans la caisse commune. La caisse paie les charges, puis ce qui reste est partagé selon les <b>parts</b> de chaque membre (1 = part normale, 2 = double part, 0 = rien de la caisse). Un % spécial peut être fixé par service dans le catalogue.')+P('<b>📊 % fixes</b> : sur chaque vente, '+r.n+' prend d\'abord sa <b>commission</b> (taux propre à chaque membre, 0 % si aucune). Ce qui reste, moins les charges, est partagé selon les <b>pourcentages fixes</b>, peu importe qui a vendu. Le total des % doit faire 100 %.')+P('<i>Exemple : commission de 10 % et part fixe de 50 %. Sur une vente de 10 000 F : 1 000 F de commission, puis 50 % des 9 000 F restants = 4 500 F, soit 5 500 F au total (hors charges).</i>')+P('Le mot « '+r.n+' » se choisit dans Équipe → Règle de répartition : intervenant, vendeur ou facilitateur.'));
@@ -2230,6 +2369,7 @@ function serviceForm(id){const s=id?db.services.find(x=>x.id===id):null;
   modal('<form data-form="service" data-id="'+(id||'')+'">'+sheetHead(s?'Modifier le service':'Nouveau service')+
   '<label>Nom du service</label><input name="name" required maxlength="50" value="'+esc(s?s.name:'')+'" placeholder="Ex : Pack Office">'+
   '<div class="g2"><div><label>Prix par défaut</label><input name="price" type="text" inputmode="decimal" autocomplete="off" required value="'+(s?s.price:'')+'"></div><div><label>Coût de revient</label><input name="cost" type="text" inputmode="decimal" autocomplete="off" value="'+(s?s.cost||0:0)+'"></div></div><p class="muted small">Coût de revient : ce que vous dépensez pour 1 unité (produit, matériel…). Il est déduit avant le partage.</p>'+
+  '<div class="g2"><div><label>En stock (optionnel)</label><input name="stock" type="number" inputmode="numeric" step="1" value="'+(hasStock(s)?stockOf(s):'')+'" placeholder="Vide = pas de suivi"></div><div><label>Alerte à partir de</label><input name="low" type="number" inputmode="numeric" min="0" step="1" value="'+(s&&s.low!=null?s.low:'')+'" placeholder="3"></div></div><p class="muted small">Chaque vente de cet article retire la quantité vendue. Après un réapprovisionnement, saisissez le nouveau total.</p>'+
   '<label>% spécial '+role().pour+' (optionnel)</label><input name="pct" type="number" min="0" max="100" step="1" value="'+(s&&s.pct!==''&&s.pct!=null?s.pct:'')+'" placeholder="Vide = règle générale ('+db.shared.pctIntervenant+' %)">'+
   '<div class="switch"><span>Visible dans « Nouvelle vente »</span><input type="checkbox" name="active" '+(!s||s.active!==false?'checked':'')+'></div>'+
   '<button class="btn pri block">Enregistrer</button>'+(s?'<button type="button" class="btn danger block" data-act="delService" data-id="'+s.id+'">Supprimer</button>':'')+'</form>')}
@@ -2310,11 +2450,13 @@ const ACT={
   saleAgain:t=>{const f=t.closest('form');if(!f)return;f.elements.again.value='1';if(f.reportValidity()){f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))}else f.elements.again.value=''},
   saleDetail:t=>saleDetail(t.dataset.id),
   editSale:t=>saleForm(t.dataset.id),
-  paySale:t=>{const s=db.sales.find(x=>x.id===t.dataset.id);if(s){s.status='paid';upsert('sales',s);closeModal();render();toast('Paiement enregistré ✅')}},
+  paySale:t=>{const s=db.sales.find(x=>x.id===t.dataset.id);if(s){addPay(s,restOf(s),s.method);closeModal();render();toast('Paiement enregistré ✅')}},
   delSale:t=>{if(!confirm('Supprimer cette vente ?'))return;removeRec('sales',t.dataset.id);closeModal();render();toast('Vente supprimée')},
   receipt:t=>{const s=db.sales.find(x=>x.id===t.dataset.id);if(!s)return;
-    const txt='🧾 *Reçu — '+(db.shared.bizName||'Nexus Track')+'*\n'+cap(longDate(s.date))+'\n\n'+s.label+(s.qty>1?' × '+s.qty:'')+' : *'+fmt(s.amount)+'*\nPaiement : '+(METHODS[s.method]||'')+(s.status==='credit'?' (⚠️ reste à payer)':' ✅')+(s.client?'\nClient : '+s.client:'')+'\n\nMerci pour votre confiance 🙏';
-    if(s.phone)window.open('https://wa.me/'+waPhone(s.phone)+'?text='+encodeURIComponent(txt),'_blank');else shareText(txt,'Reçu')},
+receiptSheet(s)},
+  rcText:t=>{const s=db.sales.find(x=>x.id===t.dataset.id);if(!s)return;const r=restOf(s),
+    txt='🧾 *Reçu — '+(db.shared.bizName||'Nexus Track')+'*\n'+cap(longDate(s.date))+'\n\n'+s.label+(s.qty>1?' × '+s.qty:'')+' : *'+fmt(s.amount)+'*'+(r?'\nDéjà versé : '+fmt(paidOf(s))+'\n*Reste à payer : '+fmt(r)+'*'+(s.dueDate?'\nÀ payer avant le '+longDate(s.dueDate):''):'\nPaiement : '+(METHODS[s.method]||'')+' ✅')+(s.client?'\nClient : '+s.client:'')+'\n\nMerci pour votre confiance 🙏';
+    if(s.phone)window.open('https://wa.me/'+waPhone(s.phone)+'?text='+encodeURIComponent(ICO.strip(txt)),'_blank');else shareText(txt,'Reçu')},
   pickSvc:t=>{const f=t.closest('form');f.querySelectorAll('.svc').forEach(b=>b.classList.toggle('on',b===t));const id=t.dataset.id;f.elements.serviceId.value=id;
     if(id){const v=db.services.find(x=>x.id===id);if(v){f.elements.label.value=v.name;f.elements.unit.value=v.price;f.elements.cost.value=(+v.cost||0)*(Math.max(1,+f.elements.qty.value||1))}}else{f.elements.label.value='';f.elements.cost.value=0;f.elements.label.focus()}updateTotal(f)},
   close:()=>closeModal(),
@@ -2334,7 +2476,14 @@ const ACT={
   xferSend:()=>{const r=TLX.get('nexus');if(r)TLX.send(CONTACT,'Nexus Track',r,r.id)},
   xferCopy:()=>{const r=TLX.get('nexus');if(r)copyText(TLX.msg('Nexus Track',r,r.id))},
   filt:t=>{salesFilter.f=t.dataset.f;render()},
-  goCredit:()=>{view='sales';salesFilter.f='credit';render()},
+  goCredit:()=>{view='credits';scrollTo(0,0);render()},
+  goStock:()=>{view='more';render();const el=$('#catalogue');if(el)el.scrollIntoView()},
+  debtor:t=>debtorSheet(t.dataset.k),
+  delPay:t=>{const s=db.sales.find(x=>x.id===t.dataset.id);if(!s||!canEdit(s)||!confirm('Annuler ce versement ?'))return;const full=s.status!=='credit';s.pays=paysOf(s).filter(x=>x.id!==t.dataset.p);s.status='credit';if(full&&restOf(s)<=0)s.status='paid';upsert('sales',s);render();saleDetail(s.id)},
+  collect:t=>collectForm(t.dataset.k,t.dataset.id),
+  remind:t=>{const g=debtors().find(x=>x.key===t.dataset.k);if(!g)return;const txt=remindText(g);if(g.phone)window.open('https://wa.me/'+waPhone(g.phone)+'?text='+encodeURIComponent(txt),'_blank');else shareText(txt,'Rappel de paiement')},
+  rcImg:()=>shareReceipt(),
+  rcSave:()=>{if(RC)saveBlob(RC.blob,RC.name)},
   openSend:t=>openSend(t.dataset.k),
   sendShare:async()=>{if(!pendingSend)return;if(await shareText(pendingSend.msg,'Nexus Track'))markSent()},
   sendFile:async()=>{if(!pendingSend)return;if(await shareFile(pendingSend.fname,pendingSend.msg))markSent()},
@@ -2388,21 +2537,29 @@ const FORMS={
   sale:(fd,f)=>{const id=f.dataset.id,old=id?db.sales.find(x=>x.id===id):null,unit=Math.max(0,money(fd.get('unit'))||0),qty=Math.max(1,Math.round(+fd.get('qty')||1));
     const memberId=fd.get('memberId')||(old?old.memberId:db.me.id),m=db.members.find(x=>x.id===memberId);
     const rec=Object.assign({},old||{id:uid(),createdAt:Date.now(),authorId:db.me.id},{date:fd.get('date')||today(),serviceId:fd.get('serviceId')||'',label:String(fd.get('label')).trim(),unit,qty,amount:unit*qty,cost:Math.max(0,money(fd.get('cost'))||0),method:fd.get('method')||'cash',status:fd.get('status')==='credit'?'credit':'paid',solo:isTeam()&&isBoss()?fd.get('solo')==='1':!!(old&&old.solo),client:String(fd.get('client')||'').trim(),phone:String(fd.get('phone')||'').trim(),note:String(fd.get('note')||'').trim(),memberId,memberName:m?m.name:db.me.name});
+    rec.dueDate=rec.status==='credit'?(fd.get('dueDate')||''):'';
+    if(rec.status==='credit'&&!old){const av=Math.min(rec.amount,Math.max(0,money(fd.get('avance'))||0));if(av>0)rec.pays=[{id:uid(),date:rec.date,amount:av,method:rec.method,by:db.me.id}]}
+    if(old&&old.status!=='credit'&&rec.status==='credit'&&restOf(rec)<=0)rec.pays=[]; /* repassée « à crédit » : les versements sont remis à zéro */
+    if(rec.status==='credit'&&rec.amount>0&&restOf(rec)<=0)rec.status='paid';
     upsert('sales',rec);
+    const sv=db.services.find(x=>x.id===rec.serviceId);if(hasStock(sv)&&stockOf(sv)<0)setTimeout(()=>toast('⚠️ Stock dépassé pour « '+sv.name+' » : recomptez-le dans le catalogue'),2700);
     if(!old&&fd.get('again')==='1'){render();saleForm();const g=document.querySelector('form[data-form=sale]');if(g){const E=g.elements;E.date.value=rec.date;E.serviceId.value=rec.serviceId;E.label.value=rec.label;E.unit.value=rec.unit;
       g.querySelectorAll('[name=method]').forEach(r=>r.checked=r.value===rec.method);g.querySelectorAll('[name=status]').forEach(r=>r.checked=r.value===rec.status);if(E.solo)E.solo.checked=!!rec.solo;if(E.memberId)E.memberId.value=rec.memberId;
       g.querySelectorAll('.svc').forEach(b=>b.classList.toggle('on',b.dataset.id===rec.serviceId));updateTotal(g)}toast('✅ Ajoutée ('+fmt(rec.amount)+') : saisissez la suivante');return}
     closeModal();render();toast(old?'Vente modifiée ✅':'Vente ajoutée ✅ '+fmt(rec.amount))},
+  collect:(fd,f)=>{const g=f.dataset.k?debtors().find(x=>x.key===f.dataset.k):null,L=f.dataset.id?db.sales.filter(x=>x.id===f.dataset.id):g?g.sales.filter(canEdit):[];let left=Math.max(0,money(fd.get('amount'))||0),got=0;
+    if(!left){toast('Saisissez un montant');return}L.forEach(s=>{if(left>0){const a=addPay(s,left,fd.get('method'),fd.get('date'));left-=a;got+=a}});
+    closeModal();render();toast('Paiement enregistré ✅ '+fmt(got)+(left>0?' (surplus de '+fmt(left)+' non compté)':''))},
   expense:(fd,f)=>{const id=f.dataset.id,old=id?db.expenses.find(x=>x.id===id):null,memberId=fd.get('memberId')||(old?old.memberId:db.me.id),m=db.members.find(x=>x.id===memberId);
     upsert('expenses',Object.assign({},old||{id:uid(),createdAt:Date.now(),authorId:db.me.id},{label:String(fd.get('label')).trim(),amount:Math.max(0,money(fd.get('amount'))||0),date:fd.get('date')||today(),cat:fd.get('cat'),note:String(fd.get('note')||'').trim(),memberId,memberName:m?m.name:db.me.name}));closeModal();render();toast('Dépense enregistrée ✅')},
   fixed:(fd,f)=>{const id=f.dataset.id,old=id?db.fixed.find(x=>x.id===id):null;const s=fd.get('startMonth')||curMonth(),e=fd.get('endMonth')||'';if(e&&e<s){toast('La date de fin doit être après le début');return}
     upsert('fixed',Object.assign({},old||{id:uid(),createdAt:Date.now(),authorId:db.me.id},{label:String(fd.get('label')).trim(),amount:Math.max(0,money(fd.get('amount'))||0),startMonth:s,endMonth:e}));closeModal();render();toast('Charge fixe enregistrée ✅')},
   member:(fd,f)=>{const m=db.members.find(x=>x.id===f.dataset.id);if(!m)return;m.name=String(fd.get('name')).trim()||m.name;m.weight=Math.max(0,+fd.get('weight')||0);m.active=!!fd.get('active');if(m.id===db.me.id)db.me.name=m.name;upsert('members',m);closeModal();render();toast('Membre mis à jour ✅')},
   service:(fd,f)=>{const id=f.dataset.id,old=id?db.services.find(x=>x.id===id):null,pct=String(fd.get('pct')).trim();
-    upsert('services',Object.assign({},old||{id:uid()},{name:String(fd.get('name')).trim(),price:Math.max(0,money(fd.get('price'))||0),cost:Math.max(0,money(fd.get('cost'))||0),pct:pct===''?'':Math.min(100,Math.max(0,+pct)),active:!!fd.get('active')}));closeModal();render();toast('Catalogue mis à jour ✅')},
+    upsert('services',Object.assign({},old||{id:uid()},{name:String(fd.get('name')).trim(),price:Math.max(0,money(fd.get('price'))||0),cost:Math.max(0,money(fd.get('cost'))||0),pct:pct===''?'':Math.min(100,Math.max(0,+pct)),active:!!fd.get('active'),low:(v=>v===''?'':Math.max(0,Math.round(+v)||0))(String(fd.get('low')??'').trim())},stockFields(old,fd.get('stock'))));closeModal();render();toast('Catalogue mis à jour ✅')},
   profile:fd=>{const name=String(fd.get('name')||'').trim();if(name&&name!==db.me.name){db.me.name=name;const m=db.members.find(x=>x.id===db.me.id);if(m){m.name=name;upsert('members',m)}}
-    if(isBoss()){const biz=String(fd.get('biz')||'').trim(),goal=Math.max(0,money(fd.get('goal'))||0),cur=String(fd.get('currency')||'').trim()||'F';
-      if(biz!==db.shared.bizName||goal!==+db.shared.goal||cur!==db.shared.currency){Object.assign(db.shared,{bizName:biz,goal,currency:cur});stampShared()}}
+    if(isBoss()){const biz=String(fd.get('biz')||'').trim(),goal=Math.max(0,money(fd.get('goal'))||0),cur=String(fd.get('currency')||'').trim()||'F',tel=String(fd.get('bizPhone')||'').trim();
+      if(biz!==db.shared.bizName||goal!==+db.shared.goal||cur!==db.shared.currency||tel!==(db.shared.bizPhone||'')){Object.assign(db.shared,{bizName:biz,bizPhone:tel,goal,currency:cur});stampShared()}}
     save();render();toast('Enregistré ✅')},
   fixedSplit:(fd,f)=>{if(!isBoss())return;const F=fpRead(f),tp=pctSum(F);if(Math.abs(tp-100)>0.01){toast('Le total doit faire 100 % (actuellement '+tp+' %)');return}db.shared.fixedPct=F;db.shared.fixedComm=fcRead(f);db.shared.splitMode='fixed';stampShared();save();render();toast(CLOUD.on()?'Pourcentages enregistrés ✅ Synchronisés avec l\'équipe':'Pourcentages enregistrés ✅ Pensez à envoyer la base à l\'équipe')},
   rule:fd=>{if(!isBoss())return;db.shared.pctIntervenant=Math.min(100,Math.max(0,+fd.get('pct')||0));stampShared();save();render();toast(CLOUD.on()?'Règle enregistrée ✅ Synchronisée avec l\'équipe':'Règle enregistrée ✅ Pensez à l\'envoyer à l\'équipe')}
@@ -2418,6 +2575,7 @@ document.addEventListener('input',e=>{const t=e.target;
   if(t.name==='pct'&&f&&f.dataset.form==='rule'){const p=+t.value;$('#pctA').textContent=p+' %';$('#pctB').textContent=(100-p)+' %';$('#pctEx').innerHTML=ruleExample(p)}
   if(f&&f.dataset.form==='fixedSplit'&&/^f[pc]_/.test(t.name))fpLive(f)});
 document.addEventListener('change',async e=>{const t=e.target;
+  if(t.name==='status'&&t.form&&t.form.dataset.form==='sale'){const b=$('#crBox');if(b)b.classList.toggle('hidden',t.value!=='credit')}
   if(t.form&&t.form.dataset.form==='event'){if(t.name==='freq')$('#evEnd').classList.toggle('hidden',t.value==='once');if(t.name==='evwho')$('#evMem').classList.toggle('hidden',t.value!=='some')}
   if(t.name==='obmode'){$('#ob-create').classList.toggle('hidden',t.value!=='create');$('#ob-join').classList.toggle('hidden',t.value!=='join')}
   if(t.name==='theme'){db.theme=t.value;save();applyTheme()}
