@@ -16,9 +16,12 @@ Tout est dans `index.html` (appli, traductions, guide) ; `sw.js` gère le hors l
 | Écrans | `vHome`, `vSales`, `vCharges`, `vTeam`, `vMore`, `vAgenda` |
 | Boutons, formulaires | `const ACT={`, `const FORMS={` |
 | Guide | `function vGuide` |
+| Site de secours : adresses, clés reprises, transfert | `secours.js` › `CLES`, `LIC`, `TLSEC` ; page d'arrivée `secours.html` |
 
 À chaque changement visible : guide, `TLL_EN`, `VERSION`, `CACHE` dans `sw.js`, brochure PDF.
 
 Pièges : une vente « paid » est soldée même sans versement (anciennes ventes) ; le stock est un comptage daté moins les ventes saisies depuis, ne pas le décrémenter ; ne pas appeler `closeModal()` juste avant `modal()` (retour d'historique).
 
 Contrôle : `node .github/verifier.mjs`. Publication : GitHub Pages à chaque envoi.
+
+Copie de secours : https://thousandlabs.pages.dev/Nexus-Track/ (Cloudflare), refaite toute seule quelques minutes après chaque envoi sur `main` par le programme « miroir » du compte Cloudflare.

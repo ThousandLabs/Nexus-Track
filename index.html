@@ -183,7 +183,7 @@ textarea.ev-note{font-family:inherit;font-size:14px}
 </style>
 
 <style>/* Icônes au trait (remplacent les emojis à l'affichage) */.eic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:.4em;flex:none}.eic.solo{margin:0;width:1.2em;height:1.2em;vertical-align:middle}.eic-ok{color:#16a34a}.eic-ko{color:#dc2626}.eic-wa{color:#c98500}.eic-fire{color:#e8590c}.eic-wave{color:#1ba6e8}.eic-om{color:#ff7900}</style>
-<script>
+<script src="secours.js"></script><script>
 /* =====================================================================
    Icônes : les emojis de l'interface sont remplacés à l'affichage par des
    icônes vectorielles au trait (même module que ScoreUp). Les emojis non
@@ -775,6 +775,14 @@ var TLL_EN={
 "Votre dernière sauvegarde date de plus de 7 jours.": "Your last backup is more than 7 days old.",
 "Vous n'avez encore fait aucune sauvegarde.": "You haven't made any backup yet.",
 "Vos données sont uniquement sur ce téléphone : envoyez-vous une copie (WhatsApp, Drive…).": "Your data is only on this phone: send yourself a copy (WhatsApp, Drive…).",
+"Site de secours": "Backup site",
+"Si le site principal a un problème, continuez sur une copie de l’appli hébergée ailleurs.": "If the main site has a problem, continue on a copy of the app hosted elsewhere.",
+"Vous utilisez le site de secours. Vous pouvez revenir au site principal quand vous voulez.": "You are using the backup site. You can go back to the main site whenever you like.",
+"Vos données et votre licence vous suivent, sans nouveau code. Ensuite, chaque site garde ses propres données.": "Your data and licence come with you, with no new code. After that, each site keeps its own data.",
+"Continuer sur le site de secours": "Continue on the backup site",
+"Revenir au site principal": "Go back to the main site",
+"Copier l’adresse": "Copy the address",
+"Si le site principal a un problème, l’appli déjà installée continue de s’ouvrir. Pour changer d’adresse, ouvrez Plus, puis « Site de secours » : vos données et votre licence vous suivent, sans nouveau code. Ensuite, chaque site garde ses propres données. Gardez l’adresse de secours de côté, elle sert aussi si l’appli ne s’ouvre plus : thousandlabs.pages.dev/Nexus-Track": "If the main site has a problem, the installed app still opens. To switch address, open More, then “Backup site”: your data and licence come with you, with no new code. After that, each site keeps its own data. Keep the backup address somewhere safe, it also helps if the app no longer opens: thousandlabs.pages.dev/Nexus-Track",
 "Sauvegarder": "Back up",
 "Sauvegarde envoyée ✓": "Backup sent ✓",
 "Votre navigateur peut installer {} comme une vraie application : icône propre (sans logo de navigateur), plein écran et ouverture hors ligne.": "Your browser can install {} as a real app: its own icon (no browser logo), full screen and offline access.",
@@ -1420,7 +1428,7 @@ const LEGACY_CODES=["f9a5864ccab0dc74f2fdd59c82ae1b394a8ec23a5497d5650f62364e1c9
 async function legacyOk(id,c){try{if(!LEGACY_CODES.length)return false;const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+':'+c));const h=Array.from(new Uint8Array(d),b=>b.toString(16).padStart(2,'0')).join('');return LEGACY_CODES.includes(h)}catch(e){return false}}
 
 const CONTACT = '221711216581';            // WhatsApp du support
-const VERSION = '2.4';
+const VERSION = '2.5';
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const KEY = 'nexus_track_v1', DKEY = 'nx_device_id', AKEY = 'nx_activation_code';
 const LISTS = ['sales','expenses','fixed','services','members','events'];
@@ -2259,6 +2267,7 @@ function vMore(){const boss=isBoss(),svcs=alive(db.services),dis=boss?'':'disabl
   h+='<h2 class="sec">Langue</h2><div class="card" style="margin-top:8px">'+TLL.switcher(true)+'</div>';
   h+='<h2 class="sec">Apparence</h2><div class="card" style="margin-top:8px"><div class="seg">'+[['auto','📱 Auto'],['light','☀️ Clair'],['dark','🌙 Sombre']].map(([k,l])=>'<label><input type="radio" name="theme" value="'+k+'" '+(db.theme===k?'checked':'')+'><span>'+l+'</span></label>').join('')+'</div></div>';
   h+='<h2 class="sec">Sauvegarde</h2><div class="card" style="margin-top:8px"><p class="muted small" style="margin-top:0">Vos données sont uniquement sur ce téléphone. Faites une sauvegarde de temps en temps (envoyez-la-vous sur WhatsApp par exemple).</p><button class="btn block" data-act="backup">💾 Télécharger une sauvegarde</button><label class="btn block">♻️ Restaurer une sauvegarde<input type="file" data-file="restore" accept=".json,application/json" hidden></label></div>';
+  if(window.TLSEC)h+='<h2 class="sec">Site de secours</h2><div class="card" style="margin-top:8px">'+TLSEC.html({p:'muted small',b:'btn block'})+'</div>';
   h+='<h2 class="sec">Appareil & licence</h2><div class="card" style="margin-top:8px"><div class="kv" style="border:0"><span>ID appareil</span><b>'+deviceId()+'</b></div><div class="kv"><span>Licence</span><b><span class="badge ok">Activée ✅</span></b></div><button class="btn block" data-act="xferOpen">🔁 Transférer ma licence vers un autre téléphone</button><div class="kv"><span>Ventes enregistrées</span><b>'+alive(db.sales).length+'</b></div><a class="btn block" href="https://wa.me/'+CONTACT+'" target="_blank" rel="noopener">💬 Contacter le support</a>'+tlBrand(1)+'</div>';
   h+='<h2 class="sec">🤝 Partager à un ami</h2><div class="card" style="margin-top:8px"><p class="muted small" style="margin-top:0">Envoyez le lien officiel de Nexus Track à un ami, un collègue ou un commerçant. Il pourra l\'essayer gratuitement pendant 72 h.</p><button class="btn pri block" data-act="shareFriend">📤 Partager l\'appli</button><button class="btn block" data-act="copyAppLink" style="margin-top:8px">🔗 Copier le lien</button></div>';
   h+='<h2 class="sec">📲 Installer l\'application</h2><div class="card" style="margin-top:8px">'+TLI.html('Nexus Track','btn pri block')+'<p class="muted small" style="margin-bottom:0">Site officiel : <a href="https://thousandlabs.github.io/Nexus-Track/" target="_blank" rel="noopener" style="color:inherit;font-weight:700">thousandlabs.github.io/Nexus-Track</a></p></div>';
@@ -2281,6 +2290,7 @@ function vGuide(){const r=role(),G=(t,b)=>card('<b>'+t+'</b>'+b),P=x=>'<p class=
   h+=G('🔄 La synchronisation',P('<b>Synchro automatique</b> (recommandée) : activez-la dans l\'onglet Équipe. Toute l\'équipe partage un code ; dès qu\'il y a Internet, chaque téléphone envoie ses nouveautés et reçoit celles des autres. Les données sont chiffrées.')+P('<b>Sans Internet</b> : chaque membre touche « Envoyer mes nouveautés » (QR code, message ou fichier) ; le responsable les reçoit puis renvoie la base complète à tout le monde.')+P('Après un changement de règle ou de pourcentages, pensez à synchroniser pour que toute l\'équipe ait les mêmes calculs.'));
   h+=G('🔑 Essai gratuit et activation',P('À la première ouverture, vous avez <b>72 h d\'essai gratuit</b> complet, une seule fois par appareil. Reculer l\'heure du téléphone met fin à l\'essai. Ensuite, un <b>code d\'activation</b> est nécessaire ; vos données sont conservées.')+P('Le code ne fonctionne que sur l\'appareil pour lequel il a été généré (voir l\'ID appareil dans ⚙️ Réglages). Si vous changez de téléphone : ⚙️ Réglages → <b>Transférer ma licence</b>, puis envoyez le message de transfert au support pour recevoir le code du nouveau téléphone. Si vous avez vidé les données du navigateur ou perdu le téléphone, contactez le support.'));
   h+=G('💾 Vos données',P('Les données sont gardées dans le navigateur de ce téléphone. Elles disparaissent si vous videz les données du navigateur ou utilisez la navigation privée.')+P('Pour ne rien perdre : activez la synchro automatique, ou faites régulièrement une <b>sauvegarde</b> (⚙️ Réglages → Télécharger une sauvegarde) et envoyez-la-vous sur WhatsApp. « Restaurer une sauvegarde » la remet en place.')+P('Pour le suivi des licences, Thousand Labs reçoit seulement le modèle du téléphone, l\'état de la licence (essai, activée…), votre identifiant NX-… et les jours d\'ouverture. Jamais vos ventes, vos clients ni vos gains.'));
+  h+=G('Site de secours',P('Si le site principal a un problème, l’appli déjà installée continue de s’ouvrir. Pour changer d’adresse, ouvrez Plus, puis « Site de secours » : vos données et votre licence vous suivent, sans nouveau code. Ensuite, chaque site garde ses propres données. Gardez l’adresse de secours de côté, elle sert aussi si l’appli ne s’ouvre plus : thousandlabs.pages.dev/Nexus-Track'));
   h+=G('📲 Installation et hors ligne',P('Installez Nexus Track sur l\'écran d\'accueil depuis ⚙️ Réglages → Installer l\'application : sur Android, avec Chrome ; sur iPhone, avec Safari (Partager → Sur l\'écran d\'accueil). Après une première ouverture avec Internet, l\'appli s\'ouvre même sans connexion.'));
   h+=G('🤝 Partager et contacter',P('« Partager à un ami » (⚙️ Réglages) envoie le lien officiel : <a href="'+APP_URL+'" target="_blank" rel="noopener" style="color:inherit;font-weight:700">thousandlabs.github.io/Nexus-Track</a>.')+P('Une question ? « 💬 Contacter le support » dans ⚙️ Réglages ouvre WhatsApp avec Thousand Labs.'));
   return h}
