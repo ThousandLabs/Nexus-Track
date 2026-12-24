@@ -1520,12 +1520,15 @@ function cleanData(o){
   const s=(k,v)=>T.test(k)?v.replace(/[^\p{L}\p{N}\s_.:,+\-\/€$£¥%#@]/gu,''):v.replace(/[<>"`]/g,c=>R[c]);
   const w=(v,k)=>typeof v==='string'?s(k,v):Array.isArray(v)?v.map(x=>w(x,k)):(v&&typeof v==='object')?Object.fromEntries(Object.entries(v).filter(([kk])=>!/[<>"`]/.test(kk)).map(([kk,x])=>[kk,w(x,kk)])):v;
   try{return w(o,'')}catch(e){return o}}
-function load(){try{const d=cleanData(JSON.parse(lsGet(KEY)));if(d&&d.v){const b=defaultDB();const r=Object.assign(b,d);r.shared=Object.assign(defaultDB().shared,d.shared||{});LISTS.forEach(k=>{if(!Array.isArray(r[k]))r[k]=[]});return r}}catch(e){}return defaultDB()}
+function load(){try{const d=cleanData(JSON.parse(lsGet(KEY)));if(d&&d.v){const b=defaultDB();const r=Object.assign(b,d);r.shared=Object.assign(defaultDB().shared,d.shared||{});LISTS.forEach(k=>{r[k]=Array.isArray(r[k])?r[k].filter(x=>x&&(x.deleted||!({sales:1,expenses:1,fixed:1})[k]||typeof x[k==='fixed'?'startMonth':'date']==='string')):[]});return r}}catch(e){}return defaultDB()}
 let db=load();
 if(db.cloud&&db.cloud.code&&!db.evPull){db.cloud.since='';db.evPull=1;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
 function save(){lsSet(KEY,JSON.stringify(db));if(CLOUD_HOOK)CLOUD_HOOK()}
-function stamp(r){r.updatedAt=Date.now();r.by=db.me?db.me.id:null;return r}
-function stampShared(){db.shared.updatedAt=Date.now();db.shared.by=db.me.id}
+/* Toujours plus récent que la version déjà reçue : si le téléphone d'un membre est réglé dans le futur,
+   sa version ne doit pas bloquer les corrections des autres. */
+function apres(t){return Math.max(Date.now(),(+t||0)+1)}
+function stamp(r){r.updatedAt=apres(r.updatedAt);r.by=db.me?db.me.id:null;return r}
+function stampShared(){db.shared.updatedAt=apres(db.shared.updatedAt);db.shared.by=db.me.id}
 function upsert(list,rec){stamp(rec);const i=db[list].findIndex(x=>x.id===rec.id);if(i>=0)db[list][i]=rec;else db[list].push(rec);save();return rec}
 function removeRec(list,id){const r=db[list].find(x=>x.id===id);if(r){r.deleted=true;stamp(r);save()}}
 const isTeam=()=>db.mode==='team';
@@ -1629,7 +1632,9 @@ function buildPackage(kind){
   const shared=(kind==='full'||(db.shared.by===db.me.id&&db.shared.updatedAt>db.lastSentAt))?db.shared:null;
   return {app:'nexus-track',v:1,kind,ws:db.ws,from:db.me,at:Date.now(),shared,data};
 }
-function mergeList(local,incoming){const map=new Map(local.map(r=>[r.id,r]));let added=0,updated=0;
+/* Une fiche incomplète (paquet abîmé ou bricolé) est ignorée : elle bloquerait l'écran de toute l'équipe */
+const RQ={sales:'date',expenses:'date',fixed:'startMonth'};
+function mergeList(local,incoming,k){incoming=Array.isArray(incoming)?incoming.filter(r=>r&&(r.deleted||!RQ[k]||/^\d{4}-\d{2}/.test(r[RQ[k]]||''))):[];const map=new Map(local.map(r=>[r.id,r]));let added=0,updated=0;
   (incoming||[]).forEach(r=>{if(!r||!r.id)return;const cur=map.get(r.id);if(!cur){map.set(r.id,r);if(!r.deleted)added++}else if((r.updatedAt||0)>(cur.updatedAt||0)){map.set(r.id,r);updated++}});
   return {list:[...map.values()],added,updated}}
 async function doImport(text,joining){
@@ -1639,7 +1644,7 @@ async function doImport(text,joining){
   if(db.ws&&pkg.ws&&db.ws!==pkg.ws){const nm=(pkg.shared&&pkg.shared.bizName)||(pkg.from&&pkg.from.name)||'inconnu';if(!confirm('Ce paquet vient d\'un autre espace (« '+nm+' »).\nLe fusionner quand même dans le tien ?'))return false}
   if(!db.ws)db.ws=pkg.ws;
   let added=0,updated=0;
-  LISTS.forEach(k=>{const r=mergeList(db[k],pkg.data[k]);db[k]=r.list;added+=r.added;updated+=r.updated});
+  LISTS.forEach(k=>{const r=mergeList(db[k],pkg.data[k],k);db[k]=r.list;added+=r.added;updated+=r.updated});
   if(pkg.shared&&(pkg.shared.updatedAt||0)>(db.shared.updatedAt||0)){db.shared=Object.assign({},db.shared,pkg.shared);updated++}
   ensureMembers();db.lastReceivedAt=Date.now();
   if(isTeam()&&db.centralizer&&added+updated>0)db.needRedistribute=true;
@@ -1715,7 +1720,7 @@ const CLOUD=(()=>{
         if(p.k==='shared'){if(p.ws&&!D.ws)D.ws=p.ws;if((p.r.updatedAt||0)>(D.shared.updatedAt||0)){D.shared=Object.assign({},D.shared,p.r);updated++}c.sent.shared=p.r.updatedAt}
         else if(LISTS.includes(p.k)&&p.r.id)(by[p.k]=by[p.k]||[]).push(p.r)}
       if(db!==D)return null;
-      Object.keys(by).forEach(k=>{const m=mergeList(D[k],by[k]);D[k]=m.list;added+=m.added;updated+=m.updated;by[k].forEach(r=>{c.sent[docId(k,r.id)]=r.updatedAt})});
+      Object.keys(by).forEach(k=>{const m=mergeList(D[k],by[k],k);D[k]=m.list;added+=m.added;updated+=m.updated;by[k].forEach(r=>{c.sent[docId(k,r.id)]=r.updatedAt})});
       if(docs.length){const last=docs[docs.length-1];cursor=[{timestampValue:last.fields.s.timestampValue},{referenceValue:last.name}];c.since=last.fields.s.timestampValue}
       if(docs.length<300)break}
     return {added,updated}}
